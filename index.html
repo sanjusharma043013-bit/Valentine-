@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person 💗</title>
+    <style>
+        body {
+            background-color: #ffe5ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            /* Rose Border */
+            border: 15px solid #fb6f92;
+            border-image: url('https://www.transparenttextures.com/patterns/rosestxt.png') 30 round;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+        }
+
+        .btn {
+            background: #fb6f92;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        /* The Photo Styling */
+        #ourPhoto {
+            width: 100%;
+            border-radius: 15px;
+            margin: 20px 0;
+            display: none; /* We will change this to 'block' via JS */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .hidden { display: none; }
+
+        #finalScript {
+            text-align: left;
+            max-height: 250px;
+            overflow-y: auto;
+            padding: 15px;
+            background: #fff0f3;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" src="song.mp3" loop></audio>
+
+    <div id="step1" class="container">
+        <h2 style="color: #fb6f92;">Enter Password 🔑</h2>
+        <input type="password" id="passInput" style="padding: 10px; border-radius: 10px; border: 1px solid #ffc2d1; width: 80%;">
+        <br><br>
+        <button class="btn" onclick="checkPassword()">Enter</button>
+    </div>
+
+    <div id="step2" class="container hidden">
+        <h2 id="questionText" style="color: #fb6f92;">Do you believe in love? ❤️</h2>
+        <div id="options">
+            <button class="btn" onclick="next(1)">Yes</button>
+        </div>
+    </div>
+
+    <div id="step3" class="container hidden">
+        <img src="photo1.jpg" id="ourPhoto" alt="Our Memory">
+        
+        <div id="messageArea" class="hidden">
+            <div id="finalScript">
+                Tum na bohot ache ho thode pagal ho meko pareshaan kr dete ho pr...... I lov uhhh a lot 💗<br><br>
+                Me to chahti hu ham hamesha saath rahe ekdm khush or bby tum meko btaya karo tumhe agr meri koi btt buri lge ya me jyda pareshaan kru tumhe ya koi or kare..... ye valentine waali chije to meko Boht cringe lgti thi pr tumhare liye karne ka man ho gya meko saari cringe, cute aesthetic, romantic, filmy chije sab karni h...<br><br>
+                meko to hmesa hi tum ydd rehte ho jbse tum meri life me aaye ho me khush ho Boht... koi bhi topic sochu or fr tumpe hi end hoti h btt fr meko tumse btt krni hoti h... meko to hmesa hi tumse btt krne ka man rehta hai...<br><br>
+                Tum puchte ho na tumhari konsi btt achi lgi yahi ki tum ekdm real ho... tum ho to genuine insaan bss lagta hai meko esa ki tum kbhi mera trust ni todoge kbhi cheat ni kroge...<br><br>
+                Tumna bs hamesa ekdm khush Raha karo or agr kbhi tumhara mood off bhi ho to me hu na tumhare paas hamesa... me ni reh sakti tumhare bina or itna Mt socha Karo tum bhi bhagwaan ji sab thik kr hi dete hai...<br><br>
+                Again Lov uhh so much bby.... hamesa ese hi rehna tum 💗
+            </div>
+            <p style="margin-top:15px; font-weight:bold; color:#fb6f92;">What do you want to say?</p>
+            <input type="text" style="width: 85%; padding: 8px; border-radius: 10px; border: 1px solid #ffc2d1;">
+            <br>
+            <button class="btn" onclick="alert('I love you more! Promise locked. ❤️')">Promise?</button>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+
+        function checkPassword() {
+            music.play();
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('step2').classList.remove('hidden');
+        }
+
+        function next(step) {
+            const qText = document.getElementById('questionText');
+            const opts = document.getElementById('options');
+
+            if(step === 1) {
+                qText.innerText = "Do you love me? 🥺";
+                opts.innerHTML = `<button class="btn" onclick="next(2)">Yes</button>`;
+            } else if (step === 2) {
+                qText.innerText = "Am I the only one in your life? 🌸";
+                opts.innerHTML = `<button class="btn" onclick="next(3)">Yes</button>
+                                  <button class="btn" onclick="next(3)">Ofcourse Yes!</button>`;
+            } else if (step === 3) {
+                document.getElementById('step2').style.display = 'none';
+                document.getElementById('step3').classList.remove('hidden');
+                
+                // Show the photo immediately
+                const img = document.getElementById('ourPhoto');
+                img.style.display = 'block';
+
+                setTimeout(() => {
+                    if(confirm("Will you be mine forever?")) {
+                        document.getElementById('messageArea').classList.remove('hidden');
+                    }
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
